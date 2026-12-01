@@ -54,15 +54,24 @@ function appendMessageDetails(article, sources, usage, timing = null) {
     const usageDiv = document.createElement('div');
     usageDiv.className = 'usage';
     usageDiv.textContent = `Tokens — Prompt: ${usage.prompt_tokens}, Completion: ${usage.completion_tokens}, Total: ${usage.total_tokens}`;
-    article.append(usageDiv);
-  }
 
-  if (timing) {
+    if (timing) {
+      const formatLatency = (milliseconds) => milliseconds >= 1000
+        ? `${(milliseconds / 1000).toFixed(2)}s`
+        : `${milliseconds}ms`;
+      const timingSpan = document.createElement('span');
+      timingSpan.className = 'timing';
+      timingSpan.textContent = `  •  ${formatLatency(timing.total_response_time)}`;
+      usageDiv.append(timingSpan);
+    }
+
+    article.append(usageDiv);
+  } else if (timing) {
     const formatLatency = (milliseconds) => milliseconds >= 1000
       ? `${(milliseconds / 1000).toFixed(2)}s`
       : `${milliseconds}ms`;
     const timingDiv = document.createElement('div');
-    timingDiv.className = 'timing';
+    timingDiv.className = 'timing standalone';
     timingDiv.textContent = formatLatency(timing.total_response_time);
     article.append(timingDiv);
   }

@@ -109,8 +109,9 @@ h1 { margin: 0; color: var(--text); font-size: 26px; }
 .message.assistant li { margin: 4px 0; }
 .message.user { margin-left: auto; background: var(--accent); color: #fff; border-top-right-radius: 4px; }
 .sources { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--source-border); color: var(--muted); font-size: 12px; white-space: normal; }
-.usage { margin-top: 8px; color: var(--muted); font-size: 11px; }
-.timing { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.usage { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.timing { display: inline; margin-top: 0; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.timing.standalone { display: block; margin-top: 6px; }
 .composer { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface); }
 .composer input { width: 100%; border: 1px solid var(--input-border); border-radius: 9px; padding: 12px 14px; outline: none; background: var(--surface); color: var(--text); font-size: 15px; }
 .composer input::placeholder { color: var(--muted); }
