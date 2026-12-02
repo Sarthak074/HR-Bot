@@ -43,15 +43,25 @@ class HybridRetriever:
 
         ranked = sorted(rrf.items(), key=lambda item: item[1], reverse=True)[:settings.retrieval_k]
         results = []
-        if len(vector_ids[0]):
-            score_by_id = {int(index): float(score) for index, score in zip(vector_ids[0], vector_scores[0])}
-        else:
-            score_by_id = {}
+        vector_rank_by_id = {
+            int(index): rank
+            for rank, index in enumerate(vector_ids[0], start=1)
+            if index >= 0
+        }
+        vector_score_by_id = {
+            int(index): float(score)
+            for index, score in zip(vector_ids[0], vector_scores[0])
+            if index >= 0
+        }
+        keyword_rank_by_id = {int(index): rank for rank, index in enumerate(keyword_ids, start=1)}
 
         for index, fusion_score in ranked:
             results.append({
                 **self.chunks[index],
-                "vector_score": score_by_id.get(index, 0.0),
+                "chunk_id": index,
+                "vector_rank": vector_rank_by_id.get(index),
+                "keyword_rank": keyword_rank_by_id.get(index),
+                "vector_score": vector_score_by_id.get(index, 0.0),
                 "bm25_score": float(keyword_scores[index]),
                 "fusion_score": fusion_score,
             })

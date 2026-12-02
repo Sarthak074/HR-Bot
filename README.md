@@ -34,3 +34,5 @@ Set `LLM_PROVIDER=none` to use extractive answers directly from policy passages.
 - `POST /api/ask` — JSON body `{"question":"..."}`
 - `POST /api/ask/stream` — JSON body `{"question":"..."}`; streams answer events using Server-Sent Events (`metadata`, `token`, `usage`, and `done`)
 - `POST /api/reindex`
+
+Each policy question writes a human-readable retrieval report and answer summary to the server terminal. Reports include ranked chunks, vector/BM25 ranks and scores, filter decisions, selected chunks, source metadata, full chunk text, timings, and token usage. On supported terminals, green marks chunks selected for the answer and passed checks, yellow marks retrieved-but-unused chunks, red marks failed or rejected checks, cyan marks retrieval details, blue marks source/score data, and purple marks answer/token details. Colors are automatically omitted when output is redirected, `NO_COLOR` is set, or the terminal does not support color. Since logs contain the question and indexed policy text, treat and retain them as internal data.
